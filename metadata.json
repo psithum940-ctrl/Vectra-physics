@@ -1,0 +1,6 @@
+{
+  "name": "Vectra Physics",
+  "description": "Advanced Level Physics theory archive organized by chapters, with searchable practice problems and photo-based problem solving and generation.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

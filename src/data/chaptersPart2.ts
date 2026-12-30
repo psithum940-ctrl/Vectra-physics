@@ -1,0 +1,582 @@
+import { Chapter } from '../types';
+
+export const CHAPTERS_PART_2: Chapter[] = [
+  {
+    id: 'waves',
+    number: '05',
+    title: 'Waves, Optics & Superposition',
+    shortTitle: 'Waves & Optics',
+    level: 'AS Level',
+    overview:
+      'Master progressive and stationary waves, Young’s double-slit interference, diffraction gratings, the Doppler effect, Snell’s law refraction, and polarization.',
+    estimatedMinutes: 45,
+    keywords: [
+      'wave equation',
+      'standing wave',
+      'stationary wave',
+      'interference',
+      'Young double slit',
+      'diffraction grating',
+      'Doppler',
+      'Snell law',
+      'total internal reflection',
+      'polarization',
+    ],
+    formulas: [
+      {
+        name: 'Wave speed equation',
+        latex: 'v = f\\lambda',
+        units: 'm s^-1',
+        notes: 'Frequency remains constant when crossing a boundary; wavelength changes with speed.',
+      },
+      {
+        name: 'Young’s double-slit fringe spacing',
+        latex: 'w = \\frac{\\lambda D}{d}',
+        units: 'm',
+        notes: 'Requires coherent light sources and $D \\gg d$.',
+      },
+      {
+        name: 'Diffraction grating',
+        latex: 'd\\sin\\theta = n\\lambda',
+        units: 'm',
+        notes: 'Order $n$ is an integer ($0, 1, 2, \\dots$) limited by $\\sin\\theta \\le 1$.',
+      },
+      {
+        name: 'Snell’s law & critical angle',
+        latex: 'n_1\\sin\\theta_1 = n_2\\sin\\theta_2, \\qquad \\sin C = \\frac{n_2}{n_1}',
+        units: 'Dimensionless',
+        notes: 'Total internal reflection occurs when $n_1 > n_2$ and $\\theta_1 > C$.',
+      },
+      {
+        name: 'Malus’s law',
+        latex: 'I = I_0\\cos^2\\theta',
+        units: 'W m^-2',
+        notes: 'Applies to linearly polarized light passing through an analyser rotated by $\\theta$.',
+      },
+    ],
+    sections: [
+      {
+        id: 'wav-1',
+        title: 'Coherence & Double-Slit Interference',
+        summary: 'Stable interference patterns emerge only when waves overlap with a constant phase difference.',
+        content: [
+          'Two wave sources are coherent if they maintain a constant phase difference (which requires identical frequency). When waves arrive in phase (path difference $n\\lambda$), constructive interference creates a bright fringe.',
+          'When waves arrive in antiphase (path difference $(n + \\frac{1}{2})\\lambda$), destructive interference produces a dark fringe. Increasing slit separation $d$ compresses fringes closer together; increasing wavelength $\\lambda$ or screen distance $D$ spreads them apart.',
+        ],
+        equations: [
+          {
+            label: 'Path difference conditions',
+            latex: '\\Delta s = n\\lambda \\;(\\text{maxima}), \\qquad \\Delta s = \\left(n + \\tfrac{1}{2}\\right)\\lambda \\;(\\text{minima})',
+          },
+        ],
+        examTip: 'Always convert slit separation from $\\text{mm}$ to $\\text{m}$ ($\\times 10^{-3}$) and wavelength from $\\text{nm}$ to $\\text{m}$ ($\\times 10^{-9}$) before substituting into $w = \\lambda D / d$.',
+      },
+      {
+        id: 'wav-2',
+        title: 'Stationary Waves vs. Progressive Waves',
+        summary: 'Superposing identical opposing waves traps energy between stationary nodes.',
+        content: [
+          'Progressive waves transport energy through space and every particle vibrates with equal amplitude. Stationary waves form when two identical waves travel in opposite directions; energy stays stored in loops between nodes (zero amplitude) and antinodes (maximum amplitude).',
+          'All particles between two adjacent nodes oscillate completely in phase, while particles on opposite sides of a node oscillate in antiphase ($180^\\circ$ out of phase).',
+        ],
+        equations: [
+          {
+            label: 'Distance between adjacent nodes',
+            latex: '\\Delta x_{\\text{node-node}} = \\frac{\\lambda}{2}',
+          },
+        ],
+      },
+    ],
+    simulation: {
+      type: 'interference',
+      title: 'Double-Slit Interference Bench',
+      subtitle: 'Adjust wavelength $\\lambda$, slit separation $d$, and screen distance $D$ to visualize the live intensity profile and fringe spacing.',
+    },
+    problems: [
+      {
+        id: 'wav-p1',
+        chapterId: 'waves',
+        chapterTitle: 'Waves, Optics & Superposition',
+        topic: 'Young’s Double-Slit',
+        difficulty: 'Standard',
+        format: 'Structured',
+        marks: 3,
+        statement:
+          'Monochromatic light of wavelength $\\lambda = 590\\text{ nm}$ illuminates two narrow slits separated by $d = 0.40\\text{ mm}$. Interference fringes are observed on a screen placed $D = 1.8\\text{ m}$ away. Calculate the fringe separation $w$ in millimetres.',
+        hint: 'Convert both $\\lambda$ and $d$ into metres before applying $w = \\lambda D / d$.',
+        solutionSteps: [
+          'Convert quantities to SI units: $\\lambda = 5.90 \\times 10^{-7}\\text{ m}$, $d = 4.0 \\times 10^{-4}\\text{ m}$, $D = 1.8\\text{ m}$.',
+          'Apply double-slit formula: $w = \\dfrac{\\lambda D}{d} = \\dfrac{(5.90\\times 10^{-7})(1.8)}{4.0\\times 10^{-4}}$.',
+          'Evaluate: $w = 2.655 \\times 10^{-3}\\text{ m} = 2.66\\text{ mm}$.',
+        ],
+        finalAnswer: '$w = 2.7\\text{ mm}$',
+        source: 'library',
+      },
+      {
+        id: 'wav-p2',
+        chapterId: 'waves',
+        chapterTitle: 'Waves, Optics & Superposition',
+        topic: 'Diffraction Grating',
+        difficulty: 'Challenge',
+        format: 'Structured',
+        marks: 4,
+        statement:
+          'A diffraction grating has $500\\text{ lines mm}^{-1}$ and is illuminated normally by green light of wavelength $520\\text{ nm}$. Determine the maximum order $n_{\\max}$ of bright maxima observable on a semicircular screen.',
+        hint: 'Find grating spacing $d = 1/N$ first, then set $\\sin\\theta = 1$ and round down to the nearest integer.',
+        solutionSteps: [
+          'Grating line spacing: $d = \\dfrac{1\\times 10^{-3}\\text{ m}}{500} = 2.00 \\times 10^{-6}\\text{ m}$.',
+          'Maximum theoretical order occurs as $\\sin\\theta \\to 1$: $n < \\dfrac{d}{\\lambda} = \\dfrac{2.00\\times 10^{-6}}{5.20\\times 10^{-7}} = 3.85$.',
+          'Since order $n$ must be an integer, round down strictly: $n_{\\max} = 3$.',
+        ],
+        finalAnswer: '$n_{\\max} = 3$',
+        source: 'library',
+      },
+      {
+        id: 'wav-p3',
+        chapterId: 'waves',
+        chapterTitle: 'Waves, Optics & Superposition',
+        topic: 'Malus’s Law',
+        difficulty: 'Foundation',
+        format: 'MCQ',
+        marks: 1,
+        statement:
+          'Plane-polarized light of intensity $I_0$ passes through a polarizing filter whose transmission axis is at $60^\\circ$ to the light’s plane of polarization. What is the transmitted intensity?',
+        options: ['$0.25 I_0$', '$0.50 I_0$', '$0.75 I_0$', '$0.87 I_0$'],
+        correctOptionIndex: 0,
+        hint: 'Remember Malus’s law squares the cosine term: $I = I_0\\cos^2\\theta$.',
+        solutionSteps: [
+          'Recall $\\cos 60^\\circ = 0.50$.',
+          'Apply Malus’s law: $I = I_0 (0.50)^2 = 0.25 I_0$.',
+        ],
+        finalAnswer: '$0.25 I_0$',
+        source: 'library',
+      },
+    ],
+  },
+  {
+    id: 'electricity',
+    number: '06',
+    title: 'Electricity & D.C. Circuits',
+    shortTitle: 'Electricity & RC',
+    level: 'AS & A2',
+    overview:
+      'Analyze drift velocity, resistivity, Kirchhoff’s laws, internal resistance, potential dividers, and exponential capacitor charging and discharging.',
+    estimatedMinutes: 48,
+    keywords: [
+      'current',
+      'drift velocity',
+      'resistivity',
+      'Kirchhoff',
+      'internal resistance',
+      'emf',
+      'potential divider',
+      'capacitor',
+      'RC time constant',
+      'half-life',
+    ],
+    formulas: [
+      {
+        name: 'Microscopic current (drift)',
+        latex: 'I = nAvq',
+        units: 'A',
+        notes: '$n$ is charge carrier number density ($\\text{m}^{-3}$).',
+      },
+      {
+        name: 'Resistivity',
+        latex: 'R = \\frac{\\rho L}{A}',
+        units: 'Ohm',
+        notes: 'Resistivity $\\rho$ is an intrinsic material property depending on temperature.',
+      },
+      {
+        name: 'Terminal potential difference',
+        latex: 'V = \\mathcal{E} - Ir',
+        units: 'V',
+        notes: '$Ir$ represents the internal "lost volts" across the source.',
+      },
+      {
+        name: 'Capacitor discharge',
+        latex: 'V(t) = V_0 e^{-t/RC}, \\qquad \\tau = RC',
+        units: 'V, s',
+        notes: 'After one time constant $\\tau = RC$, voltage drops to $36.8\\%$ ($1/e$) of $V_0$.',
+      },
+      {
+        name: 'Energy stored in a capacitor',
+        latex: 'E = \\tfrac{1}{2}CV^2 = \\tfrac{1}{2}QV = \\frac{Q^2}{2C}',
+        units: 'J',
+        notes: 'Half of the work done by the battery is stored; the other half dissipates as heat in the circuit.',
+      },
+    ],
+    sections: [
+      {
+        id: 'el-1',
+        title: 'Kirchhoff’s Circuit Laws',
+        summary: 'Conservation of charge and conservation of energy resolve any complex resistor network.',
+        content: [
+          'Kirchhoff’s First Law (junction rule): the sum of currents entering any junction equals the sum leaving it ($\\sum I_{\\text{in}} = \\sum I_{\\text{out}}$), reflecting conservation of electric charge.',
+          'Kirchhoff’s Second Law (loop rule): around any closed loop, the algebraic sum of e.m.f.s equals the sum of potential differences ($\\sum \\mathcal{E} = \\sum IR$), reflecting conservation of energy.',
+        ],
+        equations: [
+          {
+            label: 'Parallel equivalent resistance',
+            latex: '\\frac{1}{R_p} = \\frac{1}{R_1} + \\frac{1}{R_2}',
+          },
+          {
+            label: 'Potential divider ratio',
+            latex: 'V_{\\text{out}} = V_{\\text{in}} \\frac{R_2}{R_1 + R_2}',
+          },
+        ],
+      },
+      {
+        id: 'el-2',
+        title: 'Capacitors & RC Time Constant',
+        summary: 'Capacitors discharge exponentially with characteristic timescale $\\tau = RC$.',
+        content: [
+          'During discharge through a fixed resistor $R$, the instantaneous current is proportional to the remaining charge on the plates, yielding exponential decay. At $t = \\tau = RC$, charge, current, and voltage all fall to $e^{-1} \\approx 36.8\\%$ of their initial values.',
+          'While charging from a constant supply $V_0$, voltage rises according to $V(t) = V_0(1 - e^{-t/RC})$, reaching $63.2\\%$ after one time constant.',
+        ],
+        equations: [
+          {
+            label: 'Discharge half-time',
+            latex: 't_{1/2} = RC\\ln 2 \\approx 0.693\\,RC',
+          },
+        ],
+      },
+    ],
+    simulation: {
+      type: 'capacitor',
+      title: 'RC Capacitor Response Curve',
+      subtitle: 'Tune capacitance $C$, resistance $R$, and supply voltage $V_0$ to inspect charging/discharging curves and the time constant $\\tau = RC$.',
+    },
+    problems: [
+      {
+        id: 'el-p1',
+        chapterId: 'electricity',
+        chapterTitle: 'Electricity & D.C. Circuits',
+        topic: 'Internal Resistance',
+        difficulty: 'Standard',
+        format: 'Structured',
+        marks: 4,
+        statement:
+          'A $12\\text{ V}$ cell of internal resistance $r = 2.0\\,\\Omega$ is connected in series with a $4.0\\,\\Omega$ resistor and a parallel combination of $6.0\\,\\Omega$ and $12\\,\\Omega$ resistors. Calculate (a) the terminal potential difference and (b) the current through the $6.0\\,\\Omega$ resistor.',
+        hint: 'Collapse the parallel branch first to obtain total resistance $R_{\\text{tot}}$.',
+        solutionSteps: [
+          'Parallel resistance: $\\dfrac{1}{R_p} = \\dfrac{1}{6.0} + \\dfrac{1}{12} = \\dfrac{3}{12} \\implies R_p = 4.0\\,\\Omega$.',
+          'Total circuit resistance: $R_{\\text{tot}} = 2.0 + 4.0 + 4.0 = 10.0\\,\\Omega$.',
+          'Total current from cell: $I = \\dfrac{12}{10.0} = 1.20\\text{ A}$.',
+          '(a) Terminal p.d.: $V = \\mathcal{E} - Ir = 12 - (1.20)(2.0) = 9.6\\text{ V}$.',
+          '(b) Voltage across parallel branch: $V_p = IR_p = 1.20 \\times 4.0 = 4.8\\text{ V}$. Current in $6.0\\,\\Omega$ resistor: $I_6 = \\dfrac{4.8}{6.0} = 0.80\\text{ A}$.',
+        ],
+        finalAnswer: '$V = 9.6\\text{ V},\\; I_{6\\,\\Omega} = 0.80\\text{ A}$',
+        source: 'library',
+      },
+      {
+        id: 'el-p2',
+        chapterId: 'electricity',
+        chapterTitle: 'Electricity & D.C. Circuits',
+        topic: 'Capacitor Discharge',
+        difficulty: 'Challenge',
+        format: 'Structured',
+        marks: 4,
+        statement:
+          'A $470\\,\\mu\\text{F}$ capacitor charged to $9.0\\text{ V}$ discharges through a $10\\text{ k}\\Omega$ resistor. Find the time constant $\\tau$ and the voltage across the capacitor after $6.0\\text{ s}$.',
+        hint: 'Compute $\\tau = RC$ in seconds (converting $\\mu\\text{F}$ and $\\text{k}\\Omega$ carefully).',
+        solutionSteps: [
+          'Time constant: $\\tau = (470 \\times 10^{-6}\\text{ F})(10 \\times 10^3\\,\\Omega) = 4.70\\text{ s}$.',
+          'Use exponential decay: $V(6.0) = 9.0\\,e^{-6.0 / 4.70} = 9.0\\,e^{-1.277}$.',
+          'Evaluate: $V(6.0) = 9.0 \\times 0.2789 = 2.51\\text{ V}$.',
+        ],
+        finalAnswer: '$\\tau = 4.7\\text{ s},\\; V(6.0) = 2.5\\text{ V}$',
+        source: 'library',
+      },
+    ],
+  },
+  {
+    id: 'thermal',
+    number: '07',
+    title: 'Thermal Physics & Ideal Gases',
+    shortTitle: 'Thermal & Gases',
+    level: 'A2 Level',
+    overview:
+      'Bridge macroscopic thermodynamics with microscopic molecular motion via specific heat capacity, latent heat, the ideal gas law, kinetic theory, and internal energy.',
+    estimatedMinutes: 40,
+    keywords: [
+      'specific heat capacity',
+      'latent heat',
+      'ideal gas',
+      'Boyle law',
+      'Charles law',
+      'kinetic theory',
+      'rms speed',
+      'Boltzmann',
+      'first law thermodynamics',
+      'internal energy',
+    ],
+    formulas: [
+      {
+        name: 'Thermal energy transfer',
+        latex: 'Q = mc\\Delta\\theta, \\qquad Q = mL',
+        units: 'J',
+        notes: 'Temperature remains constant during phase transitions governed by $L$.',
+      },
+      {
+        name: 'Ideal gas equation',
+        latex: 'pV = nRT = Nk_B T',
+        units: 'Pa m^3',
+        notes: 'Temperature $T$ must always be in kelvin ($T/\\text{K} = \\theta/^\\circ\\text{C} + 273.15$).',
+      },
+      {
+        name: 'Kinetic theory pressure',
+        latex: 'pV = \\tfrac{1}{3}Nm\\langle c^2 \\rangle',
+        units: 'Pa m^3',
+        notes: 'Links macroscopic pressure to mean-square molecular speed $\\langle c^2 \\rangle$.',
+      },
+      {
+        name: 'Mean molecular kinetic energy',
+        latex: '\\tfrac{1}{2}m\\langle c^2 \\rangle = \\tfrac{3}{2}k_B T',
+        units: 'J',
+        notes: 'For an ideal monatomic gas, total internal energy is purely translational kinetic energy.',
+      },
+      {
+        name: 'First law of thermodynamics',
+        latex: '\\Delta U = Q + W',
+        units: 'J',
+        notes: '$W = -p\\Delta V$ is work done ON the gas (positive when compressed).',
+      },
+    ],
+    sections: [
+      {
+        id: 'th-1',
+        title: 'Assumptions of Kinetic Theory',
+        summary: 'Five idealizing assumptions allow pressure to be derived directly from Newtonian impulses.',
+        content: [
+          'The kinetic theory of ideal gases treats molecules as a very large number of tiny identical spheres moving randomly, making perfectly elastic collisions with the container walls and each other.',
+          'Intermolecular forces are negligible except during brief collisions, the duration of collisions is negligible compared to time between them, and the total volume of the molecules themselves is negligible compared with the container volume.',
+        ],
+        equations: [
+          {
+            label: 'Root-mean-square speed',
+            latex: 'c_{\\text{rms}} = \\sqrt{\\frac{3k_B T}{m}} = \\sqrt{\\frac{3RT}{M_r}}',
+          },
+        ],
+        examTip: 'Never forget to convert Celsius to kelvin before using $pV = nRT$ or finding ratios of temperatures.',
+      },
+      {
+        id: 'th-2',
+        title: 'First Law of Thermodynamics',
+        summary: 'Internal energy changes only through heat transfer or mechanical work.',
+        content: [
+          'The internal energy $U$ of a substance is the sum of the random kinetic and potential energies of all its molecules. For an ideal gas (zero intermolecular potential energy), $U$ depends solely on absolute temperature $T$.',
+          'In an isothermal expansion ($\\Delta T = 0$), $\\Delta U = 0$, so heat supplied equals work done by the gas. In an adiabatic process ($Q = 0$), rapid compression raises temperature because work done on the gas directly increases $U$.',
+        ],
+        equations: [
+          {
+            label: 'Work done at constant pressure',
+            latex: 'W_{\\text{by gas}} = p\\Delta V',
+          },
+        ],
+      },
+    ],
+    simulation: {
+      type: 'ideal_gas',
+      title: 'Ideal Gas Isotherm Explorer',
+      subtitle: 'Adjust temperature $T$ and moles $n$ to plot the live $p$–$V$ curve and monitor pressure and rms molecular speed.',
+    },
+    problems: [
+      {
+        id: 'th-p1',
+        chapterId: 'thermal',
+        chapterTitle: 'Thermal Physics & Ideal Gases',
+        topic: 'Ideal Gas Law',
+        difficulty: 'Standard',
+        format: 'Structured',
+        marks: 3,
+        statement:
+          'A rigid cylinder of volume $2.5 \\times 10^{-2}\\text{ m}^3$ contains $1.8\\text{ mol}$ of nitrogen gas at $27^\\circ\\text{C}$. Taking $R = 8.31\\text{ J mol}^{-1}\\text{ K}^{-1}$, calculate the gas pressure in kilopascals.',
+        hint: 'Convert $27^\\circ\\text{C}$ to kelvin before substituting into $p = nRT/V$.',
+        solutionSteps: [
+          'Absolute temperature: $T = 27 + 273 = 300\\text{ K}$.',
+          'Apply ideal gas law: $p = \\dfrac{nRT}{V} = \\dfrac{1.8 \\times 8.31 \\times 300}{2.5 \\times 10^{-2}}$.',
+          'Evaluate: $p = \\dfrac{4487.4}{0.025} = 1.795 \\times 10^5\\text{ Pa} \\approx 180\\text{ kPa}$.',
+        ],
+        finalAnswer: '$p = 180\\text{ kPa}$',
+        source: 'library',
+      },
+      {
+        id: 'th-p2',
+        chapterId: 'thermal',
+        chapterTitle: 'Thermal Physics & Ideal Gases',
+        topic: 'Kinetic Theory',
+        difficulty: 'Foundation',
+        format: 'MCQ',
+        marks: 1,
+        statement:
+          'If the absolute temperature of an ideal gas is quadrupled at constant volume, by what factor does the root-mean-square speed $c_{\\text{rms}}$ of its molecules increase?',
+        options: ['$\\sqrt{2}$', '$2$', '$4$', '$16$'],
+        correctOptionIndex: 1,
+        hint: 'Check the square-root relationship between $c_{\\text{rms}}$ and $T$.',
+        solutionSteps: [
+          'Mean kinetic energy is proportional to $T$: $\\langle c^2 \\rangle \\propto T$.',
+          'Therefore $c_{\\text{rms}} = \\sqrt{\\langle c^2 \\rangle} \\propto \\sqrt{T}$.',
+          'Quadrupling $T$ multiplies $c_{\\text{rms}}$ by $\\sqrt{4} = 2$.',
+        ],
+        finalAnswer: 'Factor of $2$',
+        source: 'library',
+      },
+    ],
+  },
+  {
+    id: 'magnetism-quantum',
+    number: '08',
+    title: 'Magnetic Fields, Induction & Quantum',
+    shortTitle: 'Magnetism & Quantum',
+    level: 'A2 Level',
+    overview:
+      'Explore magnetic forces on charges, Faraday’s and Lenz’s laws of electromagnetic induction, the photoelectric effect, wave-particle duality, and nuclear binding energy.',
+    estimatedMinutes: 55,
+    keywords: [
+      'magnetic flux',
+      'Faraday law',
+      'Lenz law',
+      'Lorentz force',
+      'transformer',
+      'photoelectric effect',
+      'work function',
+      'stopping potential',
+      'de Broglie',
+      'binding energy',
+      'half-life',
+    ],
+    formulas: [
+      {
+        name: 'Force on moving charge / wire',
+        latex: 'F = Bqv\\sin\\theta, \\qquad F = BIL\\sin\\theta',
+        units: 'N',
+        notes: 'Direction given by Fleming’s left-hand rule for conventional current.',
+      },
+      {
+        name: 'Faraday’s law of induction',
+        latex: '\\mathcal{E} = -N\\frac{\\Delta\\Phi}{\\Delta t}, \\qquad \\Phi = BA\\cos\\theta',
+        units: 'V, Wb',
+        notes: 'Minus sign expresses Lenz’s law: induced e.m.f. opposes the flux change.',
+      },
+      {
+        name: 'Einstein’s photoelectric equation',
+        latex: 'hf = \\phi + E_{k,\\max} = \\phi + eV_s',
+        units: 'J',
+        notes: 'Threshold frequency satisfies $hf_0 = \\phi$.',
+      },
+      {
+        name: 'de Broglie wavelength',
+        latex: '\\lambda = \\frac{h}{p} = \\frac{h}{mv}',
+        units: 'm',
+        notes: 'Describes wave diffraction behaviour of particles with momentum $p$.',
+      },
+      {
+        name: 'Radioactive decay law',
+        latex: 'N(t) = N_0 e^{-\\lambda t}, \\qquad t_{1/2} = \\frac{\\ln 2}{\\lambda}',
+        units: 's^-1, s',
+        notes: 'Decay constant $\\lambda$ is the probability of decay per nucleus per second.',
+      },
+    ],
+    sections: [
+      {
+        id: 'mq-1',
+        title: 'Electromagnetic Induction: Faraday & Lenz',
+        summary: 'Induced e.m.f. tracks the rate of cutting magnetic flux lines while opposing the cause.',
+        content: [
+          'Moving a conductor or rotating a coil inside a magnetic field changes the magnetic flux linkage $N\\Phi$. Faraday’s law quantifies the magnitude of the induced e.m.f. as the time derivative of flux linkage.',
+          'Lenz’s law is a direct consequence of conservation of energy: the induced current creates a secondary magnetic field opposing the motion or flux change that produced it.',
+        ],
+        equations: [
+          {
+            label: 'Ideal transformer turns ratio',
+            latex: '\\frac{V_s}{V_p} = \\frac{N_s}{N_p} = \\frac{I_p}{I_s}',
+          },
+        ],
+      },
+      {
+        id: 'mq-2',
+        title: 'The Photoelectric Effect & Stopping Potential',
+        summary: 'Light transfers energy in discrete photons $E = hf$ interacting one-to-one with electrons.',
+        content: [
+          'Classical wave theory failed to explain why photoemission has a sharp threshold frequency $f_0$, occurs instantaneously even at low intensity, and produces maximum kinetic energy independent of intensity.',
+          'In Einstein’s photon model, one photon surrenders energy $hf$ to a single surface electron. At least the work function $\\phi$ escapes the metal; any remainder becomes kinetic energy, measurable via the stopping potential $eV_s = E_{k,\\max}$.',
+        ],
+        equations: [
+          {
+            label: 'Linear graph form for stopping potential',
+            latex: 'V_s = \\frac{h}{e}f - \\frac{\\phi}{e}',
+            explanation: 'Gradient yields $h/e$, and $x$-intercept yields threshold frequency $f_0$.',
+          },
+        ],
+      },
+    ],
+    simulation: {
+      type: 'photoelectric',
+      title: 'Photoelectric Threshold Lab',
+      subtitle: 'Choose a metal work function and sweep incident photon wavelength to observe emission, maximum kinetic energy, and stopping potential.',
+    },
+    problems: [
+      {
+        id: 'mq-p1',
+        chapterId: 'magnetism-quantum',
+        chapterTitle: 'Magnetic Fields, Induction & Quantum',
+        topic: 'Photoelectric Effect',
+        difficulty: 'Standard',
+        format: 'Structured',
+        marks: 4,
+        statement:
+          'Ultraviolet light of wavelength $250\\text{ nm}$ shines on a clean zinc plate whose work function is $\\phi = 4.30\\text{ eV}$. Taking $h = 6.63 \\times 10^{-34}\\text{ J s}$, $c = 3.00 \\times 10^8\\text{ m s}^{-1}$, and $e = 1.60 \\times 10^{-19}\\text{ C}$, find the maximum kinetic energy of emitted photoelectrons in electron-volts and the stopping potential $V_s$.',
+        hint: 'Calculate photon energy $E = hc/\\lambda$ in joules and convert to $\\text{eV}$ by dividing by $e$.',
+        solutionSteps: [
+          'Photon energy in joules: $E = \\dfrac{hc}{\\lambda} = \\dfrac{(6.63\\times 10^{-34})(3.00\\times 10^8)}{2.50\\times 10^{-7}} = 7.956 \\times 10^{-19}\\text{ J}$.',
+          'Convert to eV: $E = \\dfrac{7.956\\times 10^{-19}}{1.60\\times 10^{-19}} = 4.97\\text{ eV}$.',
+          'Apply Einstein’s equation: $E_{k,\\max} = E - \\phi = 4.97 - 4.30 = 0.67\\text{ eV}$.',
+          'Since $eV_s = E_{k,\\max}$, the stopping potential is $V_s = 0.67\\text{ V}$.',
+        ],
+        finalAnswer: '$E_{k,\\max} = 0.67\\text{ eV},\\; V_s = 0.67\\text{ V}$',
+        source: 'library',
+      },
+      {
+        id: 'mq-p2',
+        chapterId: 'magnetism-quantum',
+        chapterTitle: 'Magnetic Fields, Induction & Quantum',
+        topic: 'de Broglie Wavelength',
+        difficulty: 'Standard',
+        format: 'MCQ',
+        marks: 1,
+        statement:
+          'An electron is accelerated from rest through a potential difference of $100\\text{ V}$. Taking $m_e = 9.11 \\times 10^{-31}\\text{ kg}$, what is its de Broglie wavelength?',
+        options: ['$0.12\\text{ nm}$', '$1.2\\text{ nm}$', '$0.24\\text{ nm}$', '$5.9\\text{ nm}$'],
+        correctOptionIndex: 0,
+        hint: 'Use $p = \\sqrt{2m_e eV}$ and substitute into $\\lambda = h/p$.',
+        solutionSteps: [
+          'Kinetic energy: $E_k = eV = 1.60\\times 10^{-19} \\times 100 = 1.60\\times 10^{-17}\\text{ J}$.',
+          'Momentum: $p = \\sqrt{2m_e E_k} = \\sqrt{2(9.11\\times 10^{-31})(1.60\\times 10^{-17})} = 5.40\\times 10^{-24}\\text{ kg m s}^{-1}$.',
+          'de Broglie wavelength: $\\lambda = \\dfrac{6.63\\times 10^{-34}}{5.40\\times 10^{-24}} = 1.23\\times 10^{-10}\\text{ m} \\approx 0.12\\text{ nm}$.',
+        ],
+        finalAnswer: '$0.12\\text{ nm}$',
+        source: 'library',
+      },
+      {
+        id: 'mq-p3',
+        chapterId: 'magnetism-quantum',
+        chapterTitle: 'Magnetic Fields, Induction & Quantum',
+        topic: 'Faraday’s Law',
+        difficulty: 'Challenge',
+        format: 'Structured',
+        marks: 4,
+        statement:
+          'A circular coil of $200$ turns and cross-sectional area $4.0 \\times 10^{-3}\\text{ m}^2$ is placed perpendicular to a uniform magnetic field of $0.35\\text{ T}$. The field reverses direction uniformly in $0.050\\text{ s}$. Calculate the magnitude of the average induced e.m.f.',
+        hint: 'Reversing a field from $+B$ to $-B$ produces a change $\\Delta B = 2B$, not just $B$.',
+        solutionSteps: [
+          'Initial flux linkage: $N\\Phi_1 = NBA = 200 \\times 0.35 \\times 4.0\\times 10^{-3} = 0.280\\text{ Wb turns}$.',
+          'When reversed, final flux linkage is $-0.280\\text{ Wb turns}$, so $|\\Delta(N\\Phi)| = 0.560\\text{ Wb turns}$.',
+          'Average induced e.m.f.: $|\\mathcal{E}| = \\dfrac{|\\Delta(N\\Phi)|}{\\Delta t} = \\dfrac{0.560}{0.050} = 11.2\\text{ V}$.',
+        ],
+        finalAnswer: '$\\mathcal{E} = 11.2\\text{ V}$',
+        source: 'library',
+      },
+    ],
+  },
+];

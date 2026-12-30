@@ -1,0 +1,607 @@
+import { Chapter } from '../types';
+
+export const CHAPTERS_PART_1: Chapter[] = [
+  {
+    id: 'measurements',
+    number: '01',
+    title: 'Measurements & Uncertainties',
+    shortTitle: 'Measurements',
+    level: 'AS Level',
+    overview:
+      'Establish the foundation of quantitative physics using SI base units, dimensional homogeneity, random versus systematic errors, uncertainty propagation, and vector resolution.',
+    estimatedMinutes: 30,
+    keywords: [
+      'SI units',
+      'base units',
+      'dimensional analysis',
+      'uncertainty',
+      'percentage error',
+      'systematic error',
+      'random error',
+      'vectors',
+      'scalars',
+    ],
+    formulas: [
+      {
+        name: 'Percentage uncertainty',
+        latex: '\\%\\,\\text{uncertainty} = \\frac{\\Delta x}{x} \\times 100\\%',
+        units: '%',
+        notes: 'Use half the smallest scale division for single analogue readings unless stated otherwise.',
+      },
+      {
+        name: 'Sum / difference rule',
+        latex: 'z = a \\pm b \\implies \\Delta z = \\Delta a + \\Delta b',
+        units: 'Same as a, b',
+        notes: 'Absolute uncertainties always add, even when subtracting measured values.',
+      },
+      {
+        name: 'Product / quotient rule',
+        latex: 'z = \\frac{a^m b^n}{c^p} \\implies \\frac{\\Delta z}{z} = |m|\\frac{\\Delta a}{a} + |n|\\frac{\\Delta b}{b} + |p|\\frac{\\Delta c}{c}',
+        units: 'Dimensionless',
+        notes: 'Fractional uncertainties scale by the magnitude of each exponent.',
+      },
+      {
+        name: 'Vector components',
+        latex: 'F_x = F\\cos\\theta, \\quad F_y = F\\sin\\theta',
+        units: 'Same as F',
+        notes: 'Angle $\\theta$ is measured from the positive horizontal axis.',
+      },
+    ],
+    sections: [
+      {
+        id: 'meas-1',
+        title: 'SI Base Units & Homogeneity',
+        summary: 'Every derived physical quantity decomposes uniquely into the seven SI base units.',
+        content: [
+          'Mechanics relies primarily on kilogram ($\\text{kg}$), metre ($\\text{m}$), and second ($\\text{s}$). Electricity introduces ampere ($\\text{A}$), thermal physics adds kelvin ($\\text{K}$) and mole ($\\text{mol}$), and optics uses candela ($\\text{cd}$).',
+          'An equation is physically homogeneous if the base units on the left-hand side equal those on the right-hand side. Homogeneity is a necessary condition for validity, though dimensionless constants like $\\frac{1}{2}$ or $2\\pi$ cannot be verified by units alone.',
+        ],
+        equations: [
+          {
+            label: 'Force in base units',
+            latex: '[F] = [ma] = \\text{kg}\\,\\text{m}\\,\\text{s}^{-2} = 1\\,\\text{N}',
+          },
+          {
+            label: 'Kinetic energy check',
+            latex: '\\left[\\tfrac{1}{2}mv^2\\right] = \\text{kg}\\,(\\text{m}\\,\\text{s}^{-1})^2 = \\text{kg}\\,\\text{m}^2\\,\\text{s}^{-2} = 1\\,\\text{J}',
+          },
+        ],
+        keyDefinition: {
+          term: 'Homogeneous equation',
+          statement: 'An equation in which every term added, subtracted, or equated shares identical SI base units.',
+        },
+        examTip: 'Always convert derived units like volts ($\\text{J}\\,\\text{C}^{-1}$) and ohms ($\\text{V}\\,\\text{A}^{-1}$) step by step using defining equations rather than memorizing long strings.',
+      },
+      {
+        id: 'meas-2',
+        title: 'Errors & Uncertainty Propagation',
+        summary: 'Distinguish precision from accuracy and combine measurement uncertainties correctly.',
+        content: [
+          'Random errors scatter readings equally above and below the true value (e.g. reaction time, fluctuating background noise) and are reduced by taking repeated measurements and averaging. Systematic errors shift every reading by the same amount or proportion (e.g. zero error on a micrometer) and cannot be reduced by averaging.',
+          'When calculating derived quantities, add absolute uncertainties for sums and differences, and add percentage (or fractional) uncertainties for products, quotients, and powers.',
+        ],
+        equations: [
+          {
+            label: 'Mean and uncertainty from repeats',
+            latex: '\\Delta \\bar{x} = \\frac{x_{\\max} - x_{\\min}}{2}',
+            explanation: 'Common A-Level estimate when given a small table of repeated trials.',
+          },
+          {
+            label: 'Power rule example (cylinder volume)',
+            latex: 'V = \\pi r^2 h \\implies \\frac{\\Delta V}{V} = 2\\frac{\\Delta r}{r} + \\frac{\\Delta h}{h}',
+            explanation: 'Because radius is squared, its percentage uncertainty carries double weight.',
+          },
+        ],
+      },
+    ],
+    simulation: {
+      type: 'uncertainty',
+      title: 'Uncertainty Propagation Bench',
+      subtitle: 'Adjust the radius, height, and measurement tolerances of a cylinder to see how percentage uncertainty in volume responds.',
+    },
+    problems: [
+      {
+        id: 'meas-p1',
+        chapterId: 'measurements',
+        chapterTitle: 'Measurements & Uncertainties',
+        topic: 'SI Base Units',
+        difficulty: 'Foundation',
+        format: 'MCQ',
+        marks: 1,
+        statement:
+          'What are the SI base units of the gravitational constant $G$ in Newton’s law $F = G\\dfrac{Mm}{r^2}$?',
+        options: [
+          '$\\text{m}^3\\,\\text{kg}^{-1}\\,\\text{s}^{-2}$',
+          '$\\text{m}^2\\,\\text{kg}^{-1}\\,\\text{s}^{-2}$',
+          '$\\text{kg}\\,\\text{m}^3\\,\\text{s}^{-2}$',
+          '$\\text{m}^3\\,\\text{kg}^{-2}\\,\\text{s}^{-1}$',
+        ],
+        correctOptionIndex: 0,
+        hint: 'Rearrange to make $G$ the subject and substitute $[F] = \\text{kg}\\,\\text{m}\\,\\text{s}^{-2}$.',
+        solutionSteps: [
+          'Rearrange the formula: $G = \\dfrac{Fr^2}{Mm}$.',
+          'Substitute base units: $[G] = \\dfrac{(\\text{kg}\\,\\text{m}\\,\\text{s}^{-2})(\\text{m}^2)}{\\text{kg}^2}$.',
+          'Simplify exponents: $[G] = \\text{m}^3\\,\\text{kg}^{-1}\\,\\text{s}^{-2}$.',
+        ],
+        finalAnswer: '$\\text{m}^3\\,\\text{kg}^{-1}\\,\\text{s}^{-2}$',
+        source: 'library',
+      },
+      {
+        id: 'meas-p2',
+        chapterId: 'measurements',
+        chapterTitle: 'Measurements & Uncertainties',
+        topic: 'Uncertainty Propagation',
+        difficulty: 'Standard',
+        format: 'Structured',
+        marks: 4,
+        statement:
+          'A student measures the diameter of a uniform wire as $d = 0.50 \\pm 0.02\\text{ mm}$ and its length as $L = 1.200 \\pm 0.005\\text{ m}$. Calculate the percentage uncertainty in the calculated volume $V = \\frac{\\pi d^2 L}{4}$ of the wire.',
+        hint: 'Compute the percentage uncertainty in $d$ and $L$ separately, remembering the exponent $2$ on $d$.',
+        solutionSteps: [
+          'Percentage uncertainty in diameter: $\\%\\Delta d = \\dfrac{0.02}{0.50} \\times 100\\% = 4.0\\%$.',
+          'Percentage uncertainty in length: $\\%\\Delta L = \\dfrac{0.005}{1.200} \\times 100\\% = 0.42\\%$.',
+          'Apply product/power rule: $\\%\\Delta V = 2(\\%\\Delta d) + \\%\\Delta L = 2(4.0\\%) + 0.42\\% = 8.42\\%$.',
+          'Round appropriately to 2 significant figures: $8.4\\%$.',
+        ],
+        finalAnswer: '$8.4\\%$',
+        source: 'library',
+      },
+      {
+        id: 'meas-p3',
+        chapterId: 'measurements',
+        chapterTitle: 'Measurements & Uncertainties',
+        topic: 'Vector Equilibrium',
+        difficulty: 'Challenge',
+        format: 'Structured',
+        marks: 4,
+        statement:
+          'A picture frame of weight $W = 24.0\\text{ N}$ hangs symmetrically from two taut cords, each making an angle of $32^\\circ$ with the horizontal top edge of the frame. Determine the tension $T$ in each cord.',
+        hint: 'Resolve the two tension forces vertically and set their sum equal to the downward weight.',
+        solutionSteps: [
+          'Each cord contributes an upward vertical component $T\\sin 32^\\circ$.',
+          'By symmetry, horizontal components $T\\cos 32^\\circ$ cancel.',
+          'Vertical equilibrium: $2T\\sin 32^\\circ = W = 24.0\\text{ N}$.',
+          'Solve for $T$: $T = \\dfrac{24.0}{2\\sin 32^\\circ} = \\dfrac{12.0}{0.5299} = 22.6\\text{ N}$.',
+        ],
+        finalAnswer: '$T = 22.6\\text{ N}$',
+        source: 'library',
+      },
+    ],
+  },
+  {
+    id: 'kinematics',
+    number: '02',
+    title: 'Kinematics & Dynamics',
+    shortTitle: 'Kinematics',
+    level: 'AS Level',
+    overview:
+      'Analyze rectilinear motion with constant acceleration, two-dimensional projectile trajectories, Newton’s three laws of motion, linear momentum conservation, and collisions.',
+    estimatedMinutes: 45,
+    keywords: [
+      'suvat',
+      'projectile',
+      'velocity',
+      'acceleration',
+      'Newton laws',
+      'momentum',
+      'impulse',
+      'elastic collision',
+      'terminal velocity',
+      'drag',
+    ],
+    formulas: [
+      {
+        name: 'Velocity-time (SUVAT)',
+        latex: 'v = u + at',
+        units: 'm s^-1',
+        notes: 'Valid only when acceleration $a$ is strictly constant.',
+      },
+      {
+        name: 'Displacement-time',
+        latex: 's = ut + \\tfrac{1}{2}at^2',
+        units: 'm',
+        notes: 'Represents the signed area under the velocity-time graph.',
+      },
+      {
+        name: 'Velocity-displacement',
+        latex: 'v^2 = u^2 + 2as',
+        units: 'm^2 s^-2',
+        notes: 'Eliminates time $t$ when duration is unknown.',
+      },
+      {
+        name: 'Newton’s second law',
+        latex: 'F_{\\text{net}} = \\frac{\\Delta p}{\\Delta t} = ma',
+        units: 'N',
+        notes: 'Rate of change of momentum form holds even for variable-mass systems.',
+      },
+      {
+        name: 'Impulse-momentum theorem',
+        latex: 'J = F_{\\text{avg}}\\Delta t = m(v - u)',
+        units: 'N s',
+        notes: 'Equals the area under a force-time curve.',
+      },
+    ],
+    sections: [
+      {
+        id: 'kin-1',
+        title: 'Independence of Projectile Components',
+        summary: 'In uniform gravity without air resistance, horizontal and vertical motions decouple completely.',
+        content: [
+          'A projectile launched with speed $u$ at angle $\\theta$ above the horizontal maintains a constant horizontal velocity $u_x = u\\cos\\theta$ because no horizontal force acts on it.',
+          'Vertically, it experiences constant downward acceleration $g = 9.81\\text{ m s}^{-2}$, starting with $u_y = u\\sin\\theta$. The time of flight $T$ is governed exclusively by vertical motion, and at the apex $v_y = 0$ while $v_x = u\\cos\\theta \\neq 0$.',
+        ],
+        equations: [
+          {
+            label: 'Maximum height & horizontal range (level ground)',
+            latex: 'H_{\\max} = \\frac{u^2\\sin^2\\theta}{2g}, \\qquad R = \\frac{u^2\\sin 2\\theta}{g}',
+            explanation: 'Maximum range on level ground occurs when $\\sin 2\\theta = 1$, i.e. $\\theta = 45^\\circ$.',
+          },
+        ],
+        examTip: 'Remember that complementary launch angles (e.g. $30^\\circ$ and $60^\\circ$) achieve identical ranges on level ground, though the higher angle stays in the air longer.',
+      },
+      {
+        id: 'kin-2',
+        title: 'Momentum Conservation & Collisions',
+        summary: 'Total linear momentum is conserved in every isolated system regardless of elasticity.',
+        content: [
+          'When no net external force acts on a pair of interacting objects, the vector sum of momentum before and after collision remains constant: $m_1u_1 + m_2u_2 = m_1v_1 + m_2v_2$.',
+          'In a perfectly elastic collision, total kinetic energy is also conserved, yielding the relative speed condition: $u_1 - u_2 = -(v_1 - v_2)$. In inelastic collisions, part of the kinetic energy dissipates into heat, sound, or permanent deformation.',
+        ],
+        equations: [
+          {
+            label: 'Elastic relative speed law',
+            latex: 'u_1 - u_2 = v_2 - v_1',
+          },
+        ],
+        keyDefinition: {
+          term: 'Linear momentum',
+          statement: 'The product of a body’s mass and its velocity, $p = mv$, directed along the velocity vector.',
+        },
+      },
+    ],
+    simulation: {
+      type: 'projectile',
+      title: 'Projectile Trajectory Lab',
+      subtitle: 'Modify launch speed and angle to inspect the horizontal range, peak height, time of flight, and velocity vector components.',
+    },
+    problems: [
+      {
+        id: 'kin-p1',
+        chapterId: 'kinematics',
+        chapterTitle: 'Kinematics & Dynamics',
+        topic: 'Projectile Motion',
+        difficulty: 'Standard',
+        format: 'Structured',
+        marks: 5,
+        statement:
+          'A ball is kicked from level ground with initial speed $u = 22.0\\text{ m s}^{-1}$ at an angle of $30^\\circ$ above the horizontal. Ignoring air resistance and taking $g = 9.81\\text{ m s}^{-2}$, calculate (a) the maximum height reached and (b) the horizontal range.',
+        hint: 'Resolve initial velocity into $u_x = u\\cos 30^\\circ$ and $u_y = u\\sin 30^\\circ$.',
+        solutionSteps: [
+          'Vertical component: $u_y = 22.0\\sin 30^\\circ = 11.0\\text{ m s}^{-1}$. Horizontal component: $u_x = 22.0\\cos 30^\\circ = 19.05\\text{ m s}^{-1}$.',
+          '(a) At maximum height, $v_y = 0$. Using $v_y^2 = u_y^2 - 2gH$: $H = \\dfrac{11.0^2}{2(9.81)} = \\dfrac{121}{19.62} = 6.17\\text{ m}$.',
+          '(b) Time of flight: $T = \\dfrac{2u_y}{g} = \\dfrac{22.0}{9.81} = 2.243\\text{ s}$.',
+          'Horizontal range: $R = u_x T = 19.05 \\times 2.243 = 42.7\\text{ m}$.',
+        ],
+        finalAnswer: '$H = 6.17\\text{ m},\\; R = 42.7\\text{ m}$',
+        source: 'library',
+      },
+      {
+        id: 'kin-p2',
+        chapterId: 'kinematics',
+        chapterTitle: 'Kinematics & Dynamics',
+        topic: 'Impulse & Momentum',
+        difficulty: 'Foundation',
+        format: 'MCQ',
+        marks: 1,
+        statement:
+          'A $0.45\\text{ kg}$ football travelling horizontally at $12\\text{ m s}^{-1}$ hits a wall and rebounds straight back at $8.0\\text{ m s}^{-1}$. What is the magnitude of the impulse exerted by the wall?',
+        options: ['$1.8\\text{ N s}$', '$5.4\\text{ N s}$', '$9.0\\text{ N s}$', '$20\\text{ N s}$'],
+        correctOptionIndex: 2,
+        hint: 'Velocity is a vector: assign opposite signs to the incoming and rebounding directions.',
+        solutionSteps: [
+          'Take the initial direction as positive: $u = +12\\text{ m s}^{-1}$ and $v = -8.0\\text{ m s}^{-1}$.',
+          'Change in momentum: $\\Delta p = m(v - u) = 0.45(-8.0 - 12) = -9.0\\text{ N s}$.',
+          'Magnitude of impulse: $|J| = 9.0\\text{ N s}$.',
+        ],
+        finalAnswer: '$9.0\\text{ N s}$',
+        source: 'library',
+      },
+      {
+        id: 'kin-p3',
+        chapterId: 'kinematics',
+        chapterTitle: 'Kinematics & Dynamics',
+        topic: 'Elastic Collisions',
+        difficulty: 'Challenge',
+        format: 'Structured',
+        marks: 6,
+        statement:
+          'A glider of mass $0.60\\text{ kg}$ moving at $3.0\\text{ m s}^{-1}$ collides head-on and elastically with a stationary glider of mass $0.40\\text{ kg}$ on a frictionless air track. Calculate the final velocities of both gliders.',
+        hint: 'Combine conservation of momentum with the elastic relative velocity law $u_1 - u_2 = v_2 - v_1$.',
+        solutionSteps: [
+          'Momentum conservation: $0.60(3.0) + 0 = 0.60v_1 + 0.40v_2 \\implies 1.8 = 0.60v_1 + 0.40v_2$.',
+          'Elastic collision condition: $u_1 - u_2 = v_2 - v_1 \\implies 3.0 = v_2 - v_1 \\implies v_2 = v_1 + 3.0$.',
+          'Substitute $v_2$ into momentum equation: $1.8 = 0.60v_1 + 0.40(v_1 + 3.0) = v_1 + 1.2$.',
+          'Solve for $v_1$: $v_1 = 0.60\\text{ m s}^{-1}$. Then $v_2 = 0.60 + 3.0 = 3.6\\text{ m s}^{-1}$.',
+        ],
+        finalAnswer: '$v_1 = 0.60\\text{ m s}^{-1},\\; v_2 = 3.6\\text{ m s}^{-1}$',
+        source: 'library',
+      },
+    ],
+  },
+  {
+    id: 'energy-circular',
+    number: '03',
+    title: 'Work, Energy & Circular Motion',
+    shortTitle: 'Energy & Circles',
+    level: 'AS & A2',
+    overview:
+      'Connect work, power, and mechanical efficiency with uniform circular kinematics, centripetal acceleration, banked tracks, and vertical loop dynamics.',
+    estimatedMinutes: 38,
+    keywords: [
+      'work energy theorem',
+      'power',
+      'efficiency',
+      'kinetic energy',
+      'potential energy',
+      'centripetal',
+      'angular velocity',
+      'radian',
+      'banked curve',
+      'vertical circle',
+    ],
+    formulas: [
+      {
+        name: 'Mechanical work & power',
+        latex: 'W = Fs\\cos\\theta, \\qquad P = \\frac{\\Delta W}{\\Delta t} = Fv',
+        units: 'J, W',
+        notes: 'Angle $\\theta$ lies between force and displacement vectors.',
+      },
+      {
+        name: 'Angular velocity',
+        latex: '\\omega = \\frac{\\Delta\\theta}{\\Delta t} = \\frac{2\\pi}{T} = 2\\pi f',
+        units: 'rad s^-1',
+        notes: 'Linear tangential speed is linked via $v = r\\omega$.',
+      },
+      {
+        name: 'Centripetal acceleration',
+        latex: 'a_c = \\frac{v^2}{r} = r\\omega^2',
+        units: 'm s^-2',
+        notes: 'Always directed radially inward toward the centre of curvature.',
+      },
+      {
+        name: 'Centripetal force',
+        latex: 'F_c = \\frac{mv^2}{r} = mr\\omega^2',
+        units: 'N',
+        notes: 'Represents the resultant inward force, not a separate new force type.',
+      },
+    ],
+    sections: [
+      {
+        id: 'ec-1',
+        title: 'Work-Energy Theorem & Power',
+        summary: 'Net mechanical work done on a body equals its exact change in kinetic energy.',
+        content: [
+          'When a force acts along a displacement, energy transfers between stores. If dissipative friction acts, the mechanical energy decrease equals the thermal energy generated ($f \\cdot s$).',
+          'For a vehicle climbing a slope at constant speed $v$, the engine power $P = Fv$ must overcome both the component of weight down the slope ($mg\\sin\\alpha$) and resistive drag.',
+        ],
+        equations: [
+          {
+            label: 'Work-energy relation',
+            latex: 'W_{\\text{net}} = \\Delta E_k = \\tfrac{1}{2}mv^2 - \\tfrac{1}{2}mu^2',
+          },
+          {
+            label: 'Percentage efficiency',
+            latex: '\\eta = \\frac{E_{\\text{useful out}}}{E_{\\text{total in}}} \\times 100\\% = \\frac{P_{\\text{useful out}}}{P_{\\text{total in}}} \\times 100\\%',
+          },
+        ],
+      },
+      {
+        id: 'ec-2',
+        title: 'Uniform Circular Motion & Vertical Loops',
+        summary: 'A constant speed body in a circle continuously accelerates perpendicular to its velocity.',
+        content: [
+          'Because velocity is a vector, changing direction at constant speed requires a centripetal force perpendicular to $\\vec{v}$. That force does zero mechanical work ($\\cos 90^\\circ = 0$), so speed remains unchanged.',
+          'In a vertical circle on a string, tension varies around the loop. At the bottom, $T_{\\text{bot}} - mg = \\frac{mv^2}{r}$. At the top, $T_{\\text{top}} + mg = \\frac{mv^2}{r}$; the minimum speed to remain taut occurs when $T_{\\text{top}} = 0$, giving $v_{\\min} = \\sqrt{gr}$.',
+        ],
+        equations: [
+          {
+            label: 'Ideal banked road (no friction)',
+            latex: '\\tan\\theta = \\frac{v^2}{rg}',
+          },
+        ],
+        examTip: 'Never draw an extra "centripetal force" arrow on a free-body diagram. Identify real forces (tension, normal reaction, gravity, friction) whose resultant points toward the centre.',
+      },
+    ],
+    simulation: {
+      type: 'circular',
+      title: 'Centripetal Dynamics Explorer',
+      subtitle: 'Adjust mass, radius, and tangential speed to monitor angular velocity, centripetal force, and vertical-loop tensions.',
+    },
+    problems: [
+      {
+        id: 'ec-p1',
+        chapterId: 'energy-circular',
+        chapterTitle: 'Work, Energy & Circular Motion',
+        topic: 'Vertical Circular Motion',
+        difficulty: 'Standard',
+        format: 'Structured',
+        marks: 4,
+        statement:
+          'A stone of mass $0.50\\text{ kg}$ is whirled in a vertical circle of radius $0.80\\text{ m}$ at a constant speed of $4.0\\text{ m s}^{-1}$ on a light inextensible string. Find the tension in the string at (a) the top and (b) the bottom of the circle.',
+        hint: 'Write the radial equation toward the centre at both positions, checking the sign of $mg$.',
+        solutionSteps: [
+          'Centripetal force magnitude: $F_c = \\dfrac{mv^2}{r} = \\dfrac{0.50 \\times 4.0^2}{0.80} = 10.0\\text{ N}$.',
+          'Weight of the stone: $mg = 0.50 \\times 9.81 = 4.91\\text{ N}$.',
+          '(a) At the top, both $T$ and $mg$ act downward toward the centre: $T_{\\text{top}} = F_c - mg = 10.0 - 4.91 = 5.09\\text{ N}$.',
+          '(b) At the bottom, $T$ acts upward and $mg$ downward: $T_{\\text{bot}} = F_c + mg = 10.0 + 4.91 = 14.9\\text{ N}$.',
+        ],
+        finalAnswer: '$T_{\\text{top}} = 5.1\\text{ N},\\; T_{\\text{bot}} = 14.9\\text{ N}$',
+        source: 'library',
+      },
+      {
+        id: 'ec-p2',
+        chapterId: 'energy-circular',
+        chapterTitle: 'Work, Energy & Circular Motion',
+        topic: 'Power on an Incline',
+        difficulty: 'Standard',
+        format: 'MCQ',
+        marks: 1,
+        statement:
+          'A car of mass $1200\\text{ kg}$ moves at a steady speed of $15\\text{ m s}^{-1}$ up a hill inclined at $5.0^\\circ$ to the horizontal against total resistive forces of $450\\text{ N}$. What useful engine power is required?',
+        options: ['$6.8\\text{ kW}$', '$15\\text{ kW}$', '$22\\text{ kW}$', '$180\\text{ kW}$'],
+        correctOptionIndex: 2,
+        hint: 'Driving force equals resistive force plus the weight component down the slope: $mg\\sin 5.0^\\circ$.',
+        solutionSteps: [
+          'Weight component along the slope: $mg\\sin 5.0^\\circ = 1200 \\times 9.81 \\times 0.08716 = 1026\\text{ N}$.',
+          'Total driving force at constant speed: $F = 450 + 1026 = 1476\\text{ N}$.',
+          'Useful power: $P = Fv = 1476 \\times 15 = 22\\,140\\text{ W} \\approx 22\\text{ kW}$.',
+        ],
+        finalAnswer: '$22\\text{ kW}$',
+        source: 'library',
+      },
+    ],
+  },
+  {
+    id: 'fields',
+    number: '04',
+    title: 'Gravitational & Electric Fields',
+    shortTitle: 'Fields & Orbits',
+    level: 'A2 Level',
+    overview:
+      'Compare inverse-square gravitational and electrostatic fields, field potentials, equipotential surfaces, planetary orbits, geostationary satellites, and uniform parallel plates.',
+    estimatedMinutes: 50,
+    keywords: [
+      'gravity',
+      'Newton gravitation',
+      'escape velocity',
+      'orbital period',
+      'Kepler',
+      'geostationary',
+      'Coulomb law',
+      'electric field',
+      'potential',
+      'parallel plates',
+    ],
+    formulas: [
+      {
+        name: 'Newton’s law of gravitation',
+        latex: 'F = -\\frac{GMm}{r^2}, \\qquad g = \\frac{GM}{r^2}',
+        units: 'N, N kg^-1',
+        notes: 'Always attractive; negative sign indicates direction opposes radial outward vector.',
+      },
+      {
+        name: 'Gravitational potential',
+        latex: '\\phi = -\\frac{GM}{r}',
+        units: 'J kg^-1',
+        notes: 'Zero at infinity; work done per unit mass bringing a test mass from infinity.',
+      },
+      {
+        name: 'Escape velocity',
+        latex: 'v_{\\text{esc}} = \\sqrt{\\frac{2GM}{R}} = \\sqrt{2gR}',
+        units: 'm s^-1',
+        notes: 'Independent of the escaping object’s mass.',
+      },
+      {
+        name: 'Coulomb’s law',
+        latex: 'F = \\frac{1}{4\\pi\\varepsilon_0}\\frac{Qq}{r^2}',
+        units: 'N',
+        notes: 'Attractive for opposite charges, repulsive for like charges.',
+      },
+      {
+        name: 'Uniform electric field',
+        latex: 'E = \\frac{V}{d}, \\qquad F = qE',
+        units: 'V m^-1',
+        notes: 'Between parallel plates separated by distance $d$ with potential difference $V$.',
+      },
+    ],
+    sections: [
+      {
+        id: 'fld-1',
+        title: 'Orbital Mechanics & Kepler’s Third Law',
+        summary: 'Equating gravitational attraction to centripetal force governs every circular orbit.',
+        content: [
+          'For a satellite of mass $m$ orbiting a planet of mass $M$ at radius $r$, gravity supplies the required centripetal force: $\\frac{GMm}{r^2} = mr\\omega^2 = m r\\left(\\frac{2\\pi}{T}\\right)^2$.',
+          'Rearranging yields Kepler’s third law: $T^2 \\propto r^3$. A geostationary satellite orbits above the equator with $T = 24\\text{ h}$ ($86\\,400\\text{ s}$), placing it roughly $42\\,200\\text{ km}$ from Earth’s centre.',
+        ],
+        equations: [
+          {
+            label: 'Kepler’s third law',
+            latex: 'T^2 = \\frac{4\\pi^2}{GM}r^3',
+          },
+          {
+            label: 'Total orbital energy',
+            latex: 'E_{\\text{tot}} = E_k + E_p = \\frac{GMm}{2r} - \\frac{GMm}{r} = -\\frac{GMm}{2r}',
+            explanation: 'Negative total energy confirms the satellite is gravitationally bound.',
+          },
+        ],
+      },
+      {
+        id: 'fld-2',
+        title: 'Electric Potential vs. Field Strength',
+        summary: 'Field strength is the negative spatial gradient of potential.',
+        content: [
+          'Electric potential $V$ is a scalar quantity measuring work done per unit positive charge moving from infinity to a point in the field. Unlike force or field strength, potentials from multiple point charges add algebraically with their signs.',
+          'Electric field strength $E$ is a vector pointing in the direction of steepest potential decrease, always perpendicular to equipotential surfaces.',
+        ],
+        equations: [
+          {
+            label: 'Gradient relation',
+            latex: 'E = -\\frac{\\Delta V}{\\Delta r}',
+          },
+          {
+            label: 'Potential due to a point charge',
+            latex: 'V = \\frac{Q}{4\\pi\\varepsilon_0 r}',
+          },
+        ],
+      },
+    ],
+    simulation: {
+      type: 'gravity',
+      title: 'Orbital & Escape Velocity Visualizer',
+      subtitle: 'Vary orbital altitude above Earth’s surface to inspect orbital speed, period, gravitational field strength, and escape velocity.',
+    },
+    problems: [
+      {
+        id: 'fld-p1',
+        chapterId: 'fields',
+        chapterTitle: 'Gravitational & Electric Fields',
+        topic: 'Gravitational Field & Orbits',
+        difficulty: 'Standard',
+        format: 'Structured',
+        marks: 4,
+        statement:
+          'Calculate the orbital speed of a satellite orbiting Earth at an altitude of $400\\text{ km}$ above the surface. (Earth mass $M = 5.97 \\times 10^{24}\\text{ kg}$, radius $R_E = 6.37 \\times 10^6\\text{ m}$, $G = 6.67 \\times 10^{-11}\\text{ N m}^2\\text{ kg}^{-2}$.)',
+        hint: 'Remember orbital radius $r$ is measured from Earth’s centre: $r = R_E + h$.',
+        solutionSteps: [
+          'Orbital radius: $r = 6.37 \\times 10^6 + 0.40 \\times 10^6 = 6.77 \\times 10^6\\text{ m}$.',
+          'Set gravitational force equal to centripetal force: $\\dfrac{GMm}{r^2} = \\dfrac{mv^2}{r}$.',
+          'Solve for $v$: $v = \\sqrt{\\dfrac{GM}{r}} = \\sqrt{\\dfrac{6.67\\times 10^{-11} \\times 5.97\\times 10^{24}}{6.77\\times 10^6}}$.',
+          'Evaluate: $v = \\sqrt{5.882 \\times 10^7} = 7.67 \\times 10^3\\text{ m s}^{-1}$.',
+        ],
+        finalAnswer: '$v = 7.67\\text{ km s}^{-1}$',
+        source: 'library',
+      },
+      {
+        id: 'fld-p2',
+        chapterId: 'fields',
+        chapterTitle: 'Gravitational & Electric Fields',
+        topic: 'Parallel Plates',
+        difficulty: 'Foundation',
+        format: 'MCQ',
+        marks: 1,
+        statement:
+          'Two horizontal parallel metal plates are separated by $1.2\\text{ cm}$ with a potential difference of $600\\text{ V}$ across them. What is the magnitude of the electric force acting on an electron placed between the plates?',
+        options: ['$8.0 \\times 10^{-15}\\text{ N}$', '$8.0 \\times 10^{-17}\\text{ N}$', '$9.6 \\times 10^{-17}\\text{ N}$', '$5.0 \\times 10^{4}\\text{ N}$'],
+        correctOptionIndex: 0,
+        hint: 'First compute $E = V/d$ with $d$ converted to metres, then use $F = eE$.',
+        solutionSteps: [
+          'Convert separation: $d = 1.2\\text{ cm} = 0.012\\text{ m}$.',
+          'Uniform field strength: $E = \\dfrac{V}{d} = \\dfrac{600}{0.012} = 5.0 \\times 10^4\\text{ V m}^{-1}$.',
+          'Force on electron: $F = eE = (1.60 \\times 10^{-19})(5.0 \\times 10^4) = 8.0 \\times 10^{-15}\\text{ N}$.',
+        ],
+        finalAnswer: '$8.0 \\times 10^{-15}\\text{ N}$',
+        source: 'library',
+      },
+    ],
+  },
+];
